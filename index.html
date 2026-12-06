@@ -30,11 +30,15 @@
       <div id="level-bars" class="level-bars"></div>
 
       <h2 class="section-title">データ</h2>
+      <button class="btn btn-ghost btn-merge" id="btn-merge">＋ カードを追加読み込み</button>
+      <p class="data-note">新しいカードだけのJSONを足します。今のカードと学習状況はそのままです。</p>
+      <input type="file" id="merge-file" accept="application/json,.json" hidden>
       <div class="row-buttons">
         <button class="btn btn-ghost" id="btn-export">JSONを書き出す</button>
-        <button class="btn btn-ghost" id="btn-import">JSONを読み込む</button>
+        <button class="btn btn-ghost" id="btn-import">全データを置き換え</button>
         <input type="file" id="import-file" accept="application/json,.json" hidden>
       </div>
+      <p class="data-note">書き出し・置き換えは、別の端末にデータを丸ごと移すとき用です。</p>
     </main>
     <footer class="bottom-bar">
       <button class="btn btn-ghost" id="btn-manage">カード管理</button>
