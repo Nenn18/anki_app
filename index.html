@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2a44">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AP暗記">
+  <title>AP 暗記カード</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="app-icon.png">
+  <link rel="icon" href="app-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== ホーム ===== -->
+  <section id="view-home" class="view">
+    <header class="topbar"><h1>AP 暗記カード</h1></header>
+    <main class="content">
+      <div class="due-box">
+        <div class="due-label">今日の出題</div>
+        <div class="due-count"><span id="due-count">0</span><small>枚</small></div>
+        <div class="due-sub" id="due-sub"></div>
+      </div>
+
+      <label class="field-label" for="study-field">分野で絞り込む</label>
+      <select id="study-field" class="select"></select>
+
+      <h2 class="section-title">段階ごとの枚数</h2>
+      <div id="level-bars" class="level-bars"></div>
+
+      <h2 class="section-title">データ</h2>
+      <div class="row-buttons">
+        <button class="btn btn-ghost" id="btn-export">JSONを書き出す</button>
+        <button class="btn btn-ghost" id="btn-import">JSONを読み込む</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+    </main>
+    <footer class="bottom-bar">
+      <button class="btn btn-ghost" id="btn-manage">カード管理</button>
+      <button class="btn btn-primary" id="btn-start">学習をはじめる</button>
+    </footer>
+  </section>
+
+  <!-- ===== 学習 ===== -->
+  <section id="view-study" class="view" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="btn-quit" aria-label="ホームに戻る">✕</button>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <span class="progress-text" id="progress-text"></span>
+    </header>
+    <main class="content study-content">
+      <div class="card" id="card" tabindex="0">
+        <div class="card-meta">
+          <span class="chip" id="card-field"></span>
+          <span class="chip chip-level" id="card-level"></span>
+          <span class="chip chip-retry" id="card-retry" hidden>もう一度</span>
+        </div>
+        <div class="card-term" id="card-term"></div>
+        <div class="card-hint" id="card-hint">タップして裏を見る</div>
+
+        <div class="card-back" id="card-back" hidden>
+          <div class="back-row back-category">
+            <div class="back-label">分類</div>
+            <div class="back-value" id="back-category"></div>
+            <div class="osi" id="back-osi"></div>
+          </div>
+          <div class="back-row">
+            <div class="back-label">一言説明</div>
+            <div class="back-value" id="back-description"></div>
+          </div>
+          <div class="back-row back-confusables" id="row-confusables">
+            <div class="back-label">間違えやすい相手</div>
+            <div class="back-value" id="back-confusables"></div>
+          </div>
+          <div class="back-row" id="row-siblings">
+            <div class="back-label" id="siblings-label">同じ分類の仲間</div>
+            <div class="back-value siblings" id="back-siblings"></div>
+          </div>
+          <div class="back-row back-source">
+            <div class="back-label">出典</div>
+            <div class="back-value" id="back-source"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="bottom-bar" id="rate-bar" hidden>
+      <button class="btn btn-forgot" id="btn-forgot">忘れてた</button>
+      <button class="btn btn-remember" id="btn-remember">覚えてた</button>
+    </footer>
+    <footer class="bottom-bar" id="flip-bar">
+      <button class="btn btn-primary btn-wide" id="btn-flip">裏を見る</button>
+    </footer>
+  </section>
+
+  <!-- ===== セッション終了 ===== -->
+  <section id="view-done" class="view" hidden>
+    <header class="topbar"><h1>おつかれさま</h1></header>
+    <main class="content">
+      <div class="done-box">
+        <div class="done-emoji">✓</div>
+        <p id="done-text"></p>
+        <ul id="done-forgot" class="done-forgot"></ul>
+      </div>
+    </main>
+    <footer class="bottom-bar">
+      <button class="btn btn-primary btn-wide" id="btn-done-home">ホームへ</button>
+    </footer>
+  </section>
+
+  <!-- ===== カード管理 ===== -->
+  <section id="view-manage" class="view" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="btn-manage-back" aria-label="ホームに戻る">←</button>
+      <h1>カード管理</h1>
+    </header>
+    <main class="content">
+      <input type="search" id="manage-search" class="input" placeholder="用語・説明で検索">
+      <select id="manage-field" class="select"></select>
+      <div class="list-count" id="manage-count"></div>
+      <ul id="manage-list" class="card-list"></ul>
+    </main>
+    <footer class="bottom-bar">
+      <button class="btn btn-primary btn-wide" id="btn-add">＋ カードを追加</button>
+    </footer>
+  </section>
+
+  <!-- ===== カード編集 ===== -->
+  <section id="view-edit" class="view" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="btn-edit-back" aria-label="一覧に戻る">←</button>
+      <h1 id="edit-title">カードを追加</h1>
+    </header>
+    <main class="content">
+      <form id="edit-form" class="form" autocomplete="off">
+        <label>用語 <span class="req">必須</span>
+          <input class="input" name="term" required></label>
+        <label>一言説明 <span class="req">必須</span>
+          <textarea class="input" name="description" rows="3" required></textarea></label>
+        <label>分野 <span class="req">必須</span>
+          <select class="select" name="field" required></select></label>
+        <label>分類 <span class="hint">例：L7／UDP 161・162、攻撃、障害回復</span>
+          <input class="input" name="category" list="category-options"></label>
+        <datalist id="category-options"></datalist>
+        <label>間違えやすい相手 <span class="hint">違いも一言で</span>
+          <input class="input" name="confusables"></label>
+        <label>出典 <span class="hint">例：第2回・H24秋35</span>
+          <input class="input" name="source"></label>
+        <div class="edit-status" id="edit-status"></div>
+        <button type="button" class="btn btn-danger-ghost" id="btn-delete" hidden>このカードを削除</button>
+      </form>
+    </main>
+    <footer class="bottom-bar">
+      <button class="btn btn-primary btn-wide" id="btn-save" form="edit-form" type="submit">保存</button>
+    </footer>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

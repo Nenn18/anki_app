@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- 背景：ほかのアプリと同じパステル調（暗記カードはブルー） -->
+  <rect width="1024" height="1024" fill="#d6e4fb"/>
+  <!-- 後ろのカード（傾けて重ねる） -->
+  <rect x="300" y="210" width="420" height="560" rx="44" fill="#a9c3ef" transform="rotate(-9 510 490)"/>
+  <!-- 手前のカード（影＋本体） -->
+  <rect x="300" y="230" width="420" height="560" rx="44" fill="#9db8e6" opacity="0.55" transform="translate(14 18)"/>
+  <rect x="300" y="230" width="420" height="560" rx="44" fill="#ffffff"/>
+  <!-- OSI参照モデルの7層。1つだけ光らせる -->
+  <g fill="#e3eaf6">
+    <rect x="360" y="300" width="300" height="40" rx="20"/>
+    <rect x="360" y="360" width="300" height="40" rx="20"/>
+    <rect x="360" y="420" width="300" height="40" rx="20"/>
+    <rect x="360" y="480" width="300" height="40" rx="20"/>
+    <rect x="360" y="600" width="300" height="40" rx="20"/>
+    <rect x="360" y="660" width="300" height="40" rx="20"/>
+  </g>
+  <rect x="340" y="534" width="340" height="52" rx="26" fill="#2f6fde"/>
+  <!-- チェックのコイン（覚えてた） -->
+  <circle cx="712" cy="724" r="128" fill="#18865b"/>
+  <circle cx="712" cy="712" r="128" fill="#1f9d6b"/>
+  <polyline points="652,712 696,756 776,668" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- キラッと線（ほかのアイコンと同じ雰囲気） -->
+  <g stroke="#4a90d9" stroke-width="16" stroke-linecap="round">
+    <line x1="232" y1="300" x2="200" y2="262"/>
+    <line x1="214" y1="380" x2="168" y2="372"/>
+    <line x1="280" y1="236" x2="270" y2="190"/>
+  </g>
+</svg>
