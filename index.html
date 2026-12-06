@@ -57,12 +57,17 @@
           <span class="chip chip-retry" id="card-retry" hidden>もう一度</span>
         </div>
         <div class="card-term" id="card-term"></div>
+        <div class="layer-quiz" id="layer-quiz" hidden>
+          <div class="lq-title">OSI参照モデルの何層の話？</div>
+          <div class="lq-buttons" id="lq-buttons"></div>
+        </div>
         <div class="card-hint" id="card-hint">タップして裏を見る</div>
 
         <div class="card-back" id="card-back" hidden>
           <div class="back-row back-category">
             <div class="back-label">分類</div>
             <div class="back-value" id="back-category"></div>
+            <div class="layer-result" id="layer-result" hidden></div>
             <div class="osi" id="back-osi"></div>
           </div>
           <div class="back-row">
@@ -101,6 +106,8 @@
         <div class="done-emoji">✓</div>
         <p id="done-text"></p>
         <ul id="done-forgot" class="done-forgot"></ul>
+        <p class="done-sub" id="done-layer-title" hidden></p>
+        <ul id="done-layer" class="done-forgot"></ul>
       </div>
     </main>
     <footer class="bottom-bar">
